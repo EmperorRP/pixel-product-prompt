@@ -3,6 +3,7 @@ import { studies } from "../caseStudies";
 import { projects } from "../projectIndex";
 import avatar from "../assets/rahul-pixel-avatar.webp";
 import avatarSmall from "../assets/rahul-pixel-avatar-240.webp";
+import ProjectChat from "./ProjectChat";
 
 const experience = [
   { ...studies[0], location: "Providence, RI", dates: "Jun–Dec 2026", skills: ["Computer vision", "Stakeholder discovery"], href: "/projects/brightstar/" },
@@ -43,24 +44,29 @@ export function Homepage({ toolsUrl }: { toolsUrl: string }) {
   const highlights = projects.filter((item) => ["job-pipeline", "stillnote", "inference"].includes(item.id));
   return <main id="main" className="shell">
     <section className="home-hero" aria-labelledby="home-title">
-      <h1 id="home-title">Rahul Pujari</h1>
-      <p className="hero-subtitle">I build and deploy AI systems for fun.</p>
-      <div className="hero-portrait">
-        <img src={avatarSmall} srcSet={`${avatarSmall} 240w, ${avatar} 480w`} sizes="(min-width: 1234px) 185px, (min-width: 800px) 15vw, 120px" width={240} height={240} alt="Pixel-art portrait of Rahul Pujari" fetchPriority="high" />
-      </div>
-      <p className="hero-copy">I’ve worked with client teams on computer vision and enterprise AI. I also build tools for people who want to automate parts of their everyday work.</p>
-      <div className="hero-actions">
-        <a className="button" href="#work">See my work</a>
-        <a className="button secondary-button" href={toolsUrl}>Use my tools <ArrowUpRight size={15} aria-hidden="true" /></a>
-        <a className="hero-contact" href="mailto:rpujari1@bu.edu">Get in touch</a>
+      <h1 id="home-title" data-reveal><span>Rahul Pujari</span></h1>
+      <p className="hero-subtitle" data-reveal>I build and deploy AI systems for fun.</p>
+      <div className="hero-body" data-reveal>
+        <div className="hero-profile">
+          <div className="hero-portrait">
+            <img src={avatarSmall} srcSet={`${avatarSmall} 240w, ${avatar} 480w`} sizes="(min-width: 1234px) 185px, (min-width: 800px) 15vw, 120px" width={240} height={240} alt="Pixel-art portrait of Rahul Pujari" fetchPriority="high" />
+          </div>
+          <p className="hero-copy">I’ve worked with client teams on computer vision and enterprise AI. I also build tools for people who want to automate parts of their everyday work.</p>
+          <div className="hero-actions">
+            <a className="button" href="#work">See my work</a>
+            <a className="button secondary-button" href={toolsUrl}>Use my tools <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <a className="hero-contact" href="mailto:rpujari1@bu.edu">Get in touch</a>
+          </div>
+        </div>
+        <ProjectChat toolsUrl={toolsUrl} />
       </div>
     </section>
     <section className="home-section" id="work" aria-labelledby="client-work">
-      <div className="section-heading"><h2 id="client-work">Client work</h2><a className="project-link" href="/work/">View all work <ArrowUpRight size={14} aria-hidden="true" /></a></div>
+      <div className="section-heading" data-reveal><h2 id="client-work">Client work</h2><a className="project-link" href="/work/">View all work <ArrowUpRight size={14} aria-hidden="true" /></a></div>
       <WorkRows compact />
     </section>
     <section className="home-section" aria-labelledby="personal-builds">
-      <div className="section-heading"><h2 id="personal-builds">Personal builds</h2><a className="project-link" href="/projects/">View all projects <ArrowUpRight size={14} aria-hidden="true" /></a></div>
+      <div className="section-heading" data-reveal><h2 id="personal-builds">Personal builds</h2><a className="project-link" href="/projects/">View all projects <ArrowUpRight size={14} aria-hidden="true" /></a></div>
       <div className="personal-cards">{highlights.map((project) =>
         <a key={project.id} className="personal-card" data-reveal href={`${toolsUrl}?project=${project.id}`}>
           <ProjectMark id={project.id} /><h3>{project.title}</h3><p>{project.description}</p><span>{project.status}</span>
@@ -68,14 +74,14 @@ export function Homepage({ toolsUrl }: { toolsUrl: string }) {
       )}</div>
     </section>
     <section className="home-section" aria-labelledby="blog-preview">
-      <div className="section-heading"><h2 id="blog-preview">Blog</h2><a className="project-link" href="/blog/">View blog <ArrowUpRight size={14} aria-hidden="true" /></a></div>
+      <div className="section-heading" data-reveal><h2 id="blog-preview">Blog</h2><a className="project-link" href="/blog/">View blog <ArrowUpRight size={14} aria-hidden="true" /></a></div>
       <BlogRow />
     </section>
   </main>;
 }
 
 export function BlogRow() {
-  return <a className="blog-row" href="/blog/application-pipeline/"><strong>Building a job application pipeline around a review step</strong><time dateTime="2026-12-15">Dec 15, 2026</time><ArrowUpRight size={16} aria-hidden="true" /></a>;
+  return <a className="blog-row" data-reveal href="/blog/application-pipeline/"><strong>Building a job application pipeline around a review step</strong><time dateTime="2026-12-15">Dec 15, 2026</time><ArrowUpRight size={16} aria-hidden="true" /></a>;
 }
 
 export function Blog({ article = false }: { article?: boolean }) {
@@ -84,7 +90,7 @@ export function Blog({ article = false }: { article?: boolean }) {
       <article className="post">
         <a className="back-link" href="/blog/">← Blog</a>
         <time dateTime="2026-12-15">Dec 15, 2026</time>
-        <h1>Building a job application pipeline around a review step</h1>
+        <h1 data-reveal>Building a job application pipeline around a review step</h1>
         <p>Preparing an application means repeatedly checking the posting, finding relevant evidence in a résumé, and keeping track of what has already been submitted. I put those steps into a repeatable workflow so each application has one packet I can review.</p>
         <h2>Start with a verified role</h2>
         <p>The pipeline records the employer’s posting and checks whether the requisition is already in the tracker. From there it prepares a tailored résumé and draft answers using evidence from the master résumé.</p>
@@ -93,6 +99,6 @@ export function Blog({ article = false }: { article?: boolean }) {
         <h2>What I want to evaluate</h2>
         <p>I want to test whether the pipeline catches duplicate roles, flags claims without résumé evidence, and consistently stops for my review. Those checks will tell me where more automation would actually help.</p>
       </article>
-    ) : <><h1>Blog</h1><p className="intro-copy">Notes on building AI systems and automating everyday work.</p><BlogRow /></>}
+    ) : <><h1 data-reveal>Blog</h1><p className="intro-copy">Notes on building AI systems and automating everyday work.</p><BlogRow /></>}
   </main>;
 }

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, CheckCircle2, ChevronRight, FlaskConical, LayoutGrid, Play, XCircle } from "lucide-react";
 import { projects } from "../projectIndex";
 import { ProjectMark } from "./PortfolioContent";
@@ -59,7 +59,7 @@ function PipelineDemo() {
   const current = pipeline[step];
 
   return (
-    <section id="job-pipeline" className="eval-panel pipeline-panel" aria-labelledby="pipeline-title">
+    <section id="job-pipeline" className="eval-panel pipeline-panel" aria-labelledby="pipeline-title" data-reveal>
       <div className="eval-heading">
         <h2 id="pipeline-title">Follow an application</h2>
         <p className="local-note">Walk through a fictional application. This demo uses sample data.</p>
@@ -69,7 +69,7 @@ function PipelineDemo() {
           <li key={label}><button type="button" aria-current={index === step ? "step" : undefined} onClick={() => setStep(index)}>{label}</button></li>
         ))}
       </ol>
-      <div className="pipeline-result" aria-live="polite">
+      <div className="pipeline-result" key={step} aria-live="polite">
         <p className="case-org">Example role · Applied AI Engineer at Northstar Labs</p>
         <h3>{current.title}</h3>
         <p>{current.description}</p>
@@ -102,7 +102,7 @@ function OutputEval() {
   const plannedChecks = 3;
 
   return (
-        <section id="output-eval" className="eval-panel" aria-labelledby="eval-title">
+        <section id="output-eval" className="eval-panel" aria-labelledby="eval-title" data-reveal>
           <div className="eval-heading">
             <h2 id="eval-title">Output Eval</h2>
             <p>Compare an invoice extraction with a known reference. Edit the sample response and run the checks to see exactly what passes.</p>
@@ -157,7 +157,7 @@ const catalog = [
 function JobResources() {
   return (
     <div className="tool-demos tool-resources">
-      <section className="eval-panel" id="resources">
+      <section className="eval-panel" id="resources" data-reveal>
         <h2>Source and setup</h2>
         <p>The reusable worksheet walks through the same review steps as the on-site demo.</p>
         <a className="text-link" href="/job-application-template.md" download>Download the workflow template</a>
@@ -167,7 +167,7 @@ function JobResources() {
           <p>Compare the job posting and résumé I provide. Map the requirements to evidence in the résumé. Flag requirements without evidence, then draft a reviewable application packet for me to check.</p>
         </details>
       </section>
-      <section className="eval-panel">
+      <section className="eval-panel" data-reveal>
         <h2>Evaluation plan</h2>
         <ul><li>Flag résumé claims without supporting evidence.</li><li>Detect an already-tracked requisition.</li><li>Pause for applicant review before submission.</li></ul>
       </section>
@@ -175,22 +175,58 @@ function JobResources() {
   );
 }
 
+function readToolProject() {
+  const id = new URLSearchParams(window.location.search).get("project") ?? window.location.hash.slice(1);
+  return projects.some((project) => project.id === id) ? id : "";
+}
+
 export default function Tools() {
   const [filter, setFilter] = useState("");
-  const query = new URLSearchParams(window.location.search);
-  const projectId = query.get("project") ?? window.location.hash.slice(1);
+  const [projectId, setProjectId] = useState(readToolProject);
   const current = projects.find((item) => item.id === projectId);
+  const focusHeading = useRef(false);
+  const heading = useRef<HTMLHeadingElement>(null);
   const [sampleRun, setSampleRun] = useState(0);
   const filtered = projects.filter((item) =>
     (item.title + " " + item.description + " " + item.discipline).toLowerCase().includes(filter.trim().toLowerCase()),
   );
 
+  useEffect(() => {
+    const readHistory = () => setProjectId(readToolProject());
+    window.addEventListener("popstate", readHistory);
+    window.addEventListener("hashchange", readHistory);
+    return () => {
+      window.removeEventListener("popstate", readHistory);
+      window.removeEventListener("hashchange", readHistory);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.title = `${current?.title ?? "Toolboard"} | Rahul Pujari`;
+    if (focusHeading.current) {
+      focusHeading.current = false;
+      heading.current?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [current]);
+
+  function openProject(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const url = new URL(event.currentTarget.href);
+    const next = url.searchParams.get("project") ?? "";
+    if (next === projectId && !window.location.hash) return;
+    window.history.pushState(null, "", url.pathname + url.search);
+    focusHeading.current = next !== projectId;
+    setProjectId(next);
+  }
+
   return (
     <main id="main" className="shell toolboard">
       <aside className="toolboard-nav">
-        <a className="toolboard-name" href="?">Toolboard</a>
+        <a className="toolboard-name" href="?" onClick={openProject}>Toolboard</a>
         <nav aria-label="Toolboard categories">
-          <a className="toolboard-index-link" href="?" aria-current={current ? undefined : "page"}>
+          <a className="toolboard-index-link" href="?" onClick={openProject} aria-current={current ? undefined : "page"}>
             <LayoutGrid size={16} aria-hidden="true" /> All projects
           </a>
           {catalog.map(({ label, ids }, index) => (
@@ -198,7 +234,7 @@ export default function Tools() {
               <summary><span>{label}</span><ChevronRight size={16} aria-hidden="true" /></summary>
               <div className="tool-category-links">
               {projects.filter((item) => ids.includes(item.id)).map((item) => (
-                <a key={item.id} href={`?project=${item.id}`} aria-current={item.id === projectId ? "page" : undefined}>
+                <a key={item.id} href={`?project=${item.id}`} onClick={openProject} aria-current={item.id === projectId ? "page" : undefined}>
                   {item.title}
                 </a>
               ))}
@@ -207,13 +243,13 @@ export default function Tools() {
           ))}
         </nav>
       </aside>
-      <div className="toolboard-content">
+      <div className="toolboard-content" key={current?.id ?? "catalog"}>
         {current ? (
           <>
-            <a className="back-link" href="?">← All projects</a>
-            <section className="tool-overview">
+            <a className="back-link" href="?" onClick={openProject}>← All projects</a>
+            <section className="tool-overview" data-reveal>
               <ProjectMark id={current.id} />
-              <h1>{current.title}</h1><p>{current.description}</p>
+              <h1 ref={heading} tabIndex={-1}>{current.title}</h1><p>{current.description}</p>
               {current.id === "job-pipeline" && <div className="hero-actions">
                 <a className="button" href="#job-pipeline" onClick={() => setSampleRun((count) => count + 1)}>Try a sample <ArrowDown size={15} aria-hidden="true" /></a>
                 <a className="button secondary-button" href="/job-application-template.md" download>Download template</a>
@@ -223,24 +259,24 @@ export default function Tools() {
             </section>
             {current.id === "job-pipeline" && <><PipelineDemo key={sampleRun} /><JobResources /></>}
             {current.id === "output-eval" && <OutputEval />}
-            {current.id === "inference" && <section className="eval-panel">
+            {current.id === "inference" && <section className="eval-panel" data-reveal>
               <h2>Experiment plan</h2><p>Compare reasoning, retrieval, and tool calls across the same tasks. Measure completion, latency, and cost per successful task.</p>
               <p><a className="text-link" href="https://arxiv.org/abs/2305.05176">FrugalGPT</a> · <a className="text-link" href="https://arxiv.org/abs/2406.18665">RouteLLM</a></p>
             </section>}
-            {current.id === "nas" && <section className="eval-panel"><h2>Evaluation plan</h2><p>Measure retrieval time and verify restores using a sample collection.</p></section>}
-            {current.id === "stillnote" && <section className="eval-panel"><h2>Evaluation plan</h2><p>Test whether a journal entry survives a reload and can be exported without changing its content.</p></section>}
+            {current.id === "nas" && <section className="eval-panel" data-reveal><h2>Evaluation plan</h2><p>Measure retrieval time and verify restores using a sample collection.</p></section>}
+            {current.id === "stillnote" && <section className="eval-panel" data-reveal><h2>Evaluation plan</h2><p>Test whether a journal entry survives a reload and can be exported without changing its content.</p></section>}
           </>
         ) : (
           <>
-            <section className="lab-intro">
-              <div><h1>Toolboard</h1><p>Try a tool, explore a project, or find a template for your own workflow.</p></div>
+            <section className="lab-intro" data-reveal>
+              <div><h1 ref={heading} tabIndex={-1}>Toolboard</h1><p>Try a tool, explore a project, or find a template for your own workflow.</p></div>
               <FlaskConical size={58} strokeWidth={1.2} aria-hidden="true" />
             </section>
             <label className="tool-search">Search projects<input type="search" value={filter} onChange={(event) => setFilter(event.target.value)} /></label>
             <div className="tool-catalog" aria-label="Tool catalog">
-              {filtered.map((item) => <article key={item.id}>
+              {filtered.map((item) => <article key={item.id} data-reveal>
                 <ProjectMark id={item.id} /><h2>{item.title}</h2><p>{item.description}</p>
-                <a className="text-link" href={`?project=${item.id}`}>{item.id === "output-eval" ? "Open tool" : "View project"} <ArrowUpRight size={15} aria-hidden="true" /></a>
+                <a className="text-link" href={`?project=${item.id}`} onClick={openProject}>{item.id === "output-eval" ? "Open tool" : "View project"} <ArrowUpRight size={15} aria-hidden="true" /></a>
               </article>)}
             </div>
             {!filtered.length && <p role="status">No projects match your search.</p>}

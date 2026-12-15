@@ -5,9 +5,9 @@ export const studies = [
     role: "AI Innovation Intern",
     category: "Computer vision",
     title: "Making a tablet scanner fast enough for the field",
-    summary: "I worked with five senior stakeholders to shape a tablet-to-cloud scanner, built the vision pipeline and cut median server latency from 2.41 s to 0.84 s.",
+    summary: "I worked with senior stakeholders to shape a tablet-to-cloud scanner, built the vision pipeline and cut median server latency from 2.41 s to 0.84 s.",
     sections: [
-      ["The constraint", "A tablet scan had to make a round trip to the cloud and return a result quickly enough for a live demo. I helped shape scanner requirements and presented architecture and benchmark results every week to five senior stakeholders."],
+      ["The constraint", "A tablet scan had to make a round trip to the cloud and return a result quickly enough for a live demo. I helped shape scanner requirements and presented architecture and benchmark results every week to senior stakeholders."],
       ["What I shipped", "I built a seven-stage pipeline with Python, OpenCV and ONNX Runtime. The team adopted its interfaces across Python, Kotlin and Dart. I deployed the FastAPI service on Azure Databricks for the World Lottery Summit demo."],
       ["How I measured it", "Batched CNN inference and infrastructure changes brought median server latency down by 65%. I benchmarked 276 images and tracked the team’s F1 improvement from 0.87 to 0.97."],
     ],

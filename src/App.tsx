@@ -93,7 +93,7 @@ function ProjectIndex() {
 
   return (
     <main className="shell" id="main">
-      <section className="text-page" aria-labelledby="project-index-title"><h1 id="project-index-title">Projects</h1><p className="intro-copy">Tools, research, and hardware I’m building on my own.</p></section>
+      <section className="text-page" aria-labelledby="project-index-title" data-reveal><h1 id="project-index-title">Projects</h1><p className="intro-copy">Tools, research, and hardware I’m building on my own.</p></section>
       <section id="projects" className="projects" aria-labelledby="project-index-title">
         <div className="index-heading">
           <div className="index-controls">
@@ -151,39 +151,38 @@ function Brightstar() {
     <main className="shell brightstar-page" id="main">
       <a className="back-link" href="/work/"><ArrowLeft size={15} aria-hidden="true" /> Client work</a>
       <article aria-labelledby="brightstar-title">
-        <div className="project-intro">
-          <div><p className="eyebrow">{brightstar.organization} / {brightstar.role}</p><h1 id="brightstar-title">Tablet-to-cloud<br />lottery slip scanning</h1></div>
-          <p className="intro-copy">I helped shape the scanner requirements with five senior stakeholders, built the vision pipeline, and deployed the API for a live tablet demo.</p>
+        <div className="project-intro" data-reveal>
+          <p className="eyebrow">{brightstar.organization} / {brightstar.role}</p>
+          <h1 id="brightstar-title">Tablet-to-cloud<br />lottery slip scanning</h1>
+          <p className="intro-copy">I helped shape the scanner requirements with senior stakeholders, built the vision pipeline, and deployed the API for a live tablet demo.</p>
         </div>
-        <div className="project-visuals">
-          <section className="project-panel" aria-labelledby="pipeline-title">
+        <div className="project-details">
+          <section aria-labelledby="ownership-title" data-reveal>
+            <h2 id="ownership-title">The challenge and my role</h2>
+            <p>{brightstar.sections[0][1]} I deployed the FastAPI service for the World Lottery Summit demo.</p>
+          </section>
+          <section aria-labelledby="pipeline-title" data-reveal>
             <h2 id="pipeline-title">How a scan moves through the system</h2>
             <ol className="scan-flow">
               <li><strong>Tablet capture</strong><span>Scan a lottery slip</span></li>
               <li><strong>FastAPI on Databricks</strong><span>Handle the cloud request</span></li>
               <li><strong>Vision pipeline</strong><span>Process and return results</span></li>
             </ol>
-            <p className="project-note">Seven stages built with Python, OpenCV, and ONNX Runtime. The team adopted the interfaces across Python, Kotlin, and Dart.</p>
+            <p>Seven stages built with Python, OpenCV, and ONNX Runtime. The team adopted the interfaces across Python, Kotlin, and Dart.</p>
           </section>
-          <LatencyChart />
-        </div>
-        <div className="project-details" data-reveal>
-          <section aria-labelledby="ownership-title">
-            <h2 id="ownership-title">What I owned</h2>
-            <p>{brightstar.sections[0][1]} I deployed the FastAPI service for the World Lottery Summit demo.</p>
-          </section>
-          <section aria-labelledby="testing-title">
+          <section aria-labelledby="testing-title" data-reveal>
             <h2 id="testing-title">How I measured it</h2>
             <p>I benchmarked 276 images and tracked the team’s F1 improvement from 0.87 to 0.97.</p>
+            <LatencyChart />
           </section>
-          <section aria-labelledby="terminology-title">
+          <section aria-labelledby="terminology-title" data-reveal>
             <h2 id="terminology-title">Terminology</h2>
             <dl>
               <div><dt>Batched inference</dt><dd>Processing multiple inputs together in one model run.</dd></div>
               <div><dt>F1 score</dt><dd>A combined measure of precision and recall.</dd></div>
             </dl>
           </section>
-          <section aria-labelledby="stack-title">
+          <section aria-labelledby="stack-title" data-reveal>
             <h2 id="stack-title">Stack</h2>
             <ul className="stack">{brightstar.stack.map((item) => <li key={item}>{item}</li>)}</ul>
             <a className="project-link" href="/rahul-pujari-resume.pdf">Résumé <ArrowUpRight size={14} aria-hidden="true" /></a>
@@ -223,7 +222,7 @@ export default function App() {
   const isTools = page === "tools";
   const currentPage = {
     brightstar: <Brightstar />,
-    work: <main id="main" className="shell text-page"><h1>Client work</h1><WorkRows /></main>,
+    work: <main id="main" className="shell text-page"><h1 data-reveal>Client work</h1><WorkRows /></main>,
     projects: <ProjectIndex />,
     blog: <Blog />,
     post: <Blog article />,
@@ -232,7 +231,7 @@ export default function App() {
     <>
       <a className="skip-link" href="#main">Skip to content</a>
       <Header isTools={isTools} />
-      {isTools ? <Suspense fallback={<main className="shell" id="main">Loading tools…</main>}><Tools /></Suspense> : (
+      {isTools ? <Suspense fallback={<main className="shell" id="main">Loading tools…</main>}><Reveal><Tools /></Reveal></Suspense> : (
         <Reveal>{currentPage ?? <Homepage toolsUrl={toolsUrl} />}</Reveal>
       )}
       {!isTools && <Footer />}
