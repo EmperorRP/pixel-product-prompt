@@ -24,4 +24,4 @@ Run `npm run build` and publish the contents of `dist/` through the existing Git
 
 For the separate tools host, run `npm run build:tools` and deploy `dist-tools/` as a second static site. Bind `tools.rahulpujari.com` to that site and add the DNS record the hosting provider supplies. If using GitHub Pages for both, use a second Pages repository for the subdomain and configure its custom domain before adding the DNS record.
 
-Once the tools host serves the dashboard over HTTPS, set `VITE_TOOLS_URL=https://tools.rahulpujari.com/` when building the portfolio and republish. Until then, the portfolio opens its local `/tools/` page in a new tab.
+Production builds use the Toolboard URL in `.env.production`. The development server uses `/tools/` by default. Set `VITE_TOOLS_URL` to override the destination for another deployment.
