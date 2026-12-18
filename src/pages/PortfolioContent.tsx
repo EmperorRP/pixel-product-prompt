@@ -46,12 +46,19 @@ export function Homepage({ toolsUrl }: { toolsUrl: string }) {
   const highlights = projects.filter((item) => ["job-pipeline", "stillnote", "inference"].includes(item.id));
   return <main id="main" className="shell">
     <section className="home-hero" aria-labelledby="home-title">
-      <h1 id="home-title" data-reveal><span>Rahul</span> <span>Pujari</span></h1>
+      <h1 id="home-title" aria-label="Rahul Pujari" data-reveal>{["Rahul", "Pujari"].map((word, index) => (
+        <span key={word}>{index === 1 && " "}{[...word].map((letter, i) =>
+          <i key={i} style={{ animationDelay: `${(index * 5 + i) * 36}ms` }}>{letter}</i>
+        )}</span>
+      ))}</h1>
       <p className="hero-subtitle" data-reveal>I build and deploy AI systems for fun.</p>
       <div className="hero-body" data-reveal>
         <div className="hero-profile">
-          <div className="hero-portrait">
-            <img src={avatarSmall} srcSet={`${avatarSmall} 240w, ${avatar} 480w`} sizes="(min-width: 1234px) 185px, (min-width: 800px) 15vw, 120px" width={240} height={240} alt="Pixel-art portrait of Rahul Pujari" fetchPriority="high" />
+          <div className="portrait-stage">
+            <div className="pixel-orbit" aria-hidden="true"><i /><i /><i /></div>
+            <div className="hero-portrait">
+              <img src={avatarSmall} srcSet={`${avatarSmall} 240w, ${avatar} 480w`} sizes="(min-width: 1234px) 185px, (min-width: 800px) 15vw, 120px" width={240} height={240} alt="Pixel-art portrait of Rahul Pujari" fetchPriority="high" />
+            </div>
           </div>
           <p className="hero-copy">I’ve worked with client teams on computer vision and enterprise AI. I also build tools for people who want to automate parts of their everyday work.</p>
           <div className="hero-actions">

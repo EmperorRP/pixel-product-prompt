@@ -415,3 +415,37 @@ svg { flex-shrink: 0; }
   :root:not([data-theme="light"]) .signup .formkit-powered-by-convertkit { filter: invert(1); }
 }
 .signup .formkit-form .formkit-powered-by-convertkit-container { padding-top: 16px; }
+
+/* Motion preview */
+#home-title i { font-style: normal; display: inline-block; }
+.portrait-stage { position: relative; margin: 12px 0 30px; }
+.portrait-stage .hero-portrait { margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .pixel-orbit {
+    position: absolute; inset: -11px; border-radius: 50%;
+    border: 1px dashed var(--rule); animation: orbit 32s linear infinite;
+  }
+  .pixel-orbit i {
+    position: absolute; width: 13px; height: 13px; background: var(--accent);
+    clip-path: polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%);
+    left: 50%; top: 0; translate: -50% -50%; animation: sparkle 3s ease-in-out infinite;
+  }
+  .pixel-orbit i:nth-child(2) { left: 93.3%; top: 75%; animation-delay: -1s; }
+  .pixel-orbit i:nth-child(3) { left: 6.7%; top: 75%; animation-delay: -2s; }
+  #home-title:is(:hover,:active) i { animation: letter-wave 560ms ease-in-out; }
+  .revealed .scan-flow li { animation: scan-active 1.2s ease-in-out var(--phase) 1; }
+  .scan-flow li { --phase: .25s; }
+  .scan-flow li:nth-child(2) { --phase: 1.15s; }
+  .scan-flow li:nth-child(3) { --phase: 2.05s; }
+  .revealed .scan-flow li::before {
+    content: ""; position: absolute; inset: 0 auto 0 0; width: 2px;
+    background: var(--accent); box-shadow: 0 0 9px var(--graph); opacity: 0;
+    animation: scanner 1.2s ease-in-out var(--phase) 1;
+  }
+}
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes sparkle { 50% { scale: .55; opacity: .6; } }
+@keyframes letter-wave { 35% { transform: translateY(-.13em) rotate(-4deg); } 70% { transform: translateY(.035em); } }
+@keyframes scan-active { 50% { border-color: var(--accent); background: var(--wash); } }
+@keyframes scanner { 0% { left: 0; } 15%, 82% { opacity: .75; } 100% { left: calc(100% - 2px); } }
+#home-title span { white-space: pre; }
