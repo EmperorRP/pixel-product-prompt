@@ -353,3 +353,65 @@ svg { flex-shrink: 0; }
 }
 @keyframes chat-spin { to { transform: rotate(360deg); } }
 @keyframes chat-appear { from { opacity: 0; } to { opacity: 1; } }
+
+.build-ribbon {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 7% 93%, transparent);
+  color: var(--accent);
+  font: 400 clamp(42px, 6.6vw, 86px)/1.15 "Instrument Serif", Georgia, serif;
+  letter-spacing: -.035em;
+  padding-block: 12px 24px;
+}
+.build-ribbon > div, .build-ribbon span { display: flex; width: max-content; align-items: center; }
+.build-ribbon b { margin-inline: .55em; font: 400 .51em/1 system-ui; color: var(--graph); }
+.reading-progress { position: fixed; inset: 0 0 auto; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; z-index: 3; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero h1.revealed span + span { animation-delay: 95ms; }
+  .section-heading.revealed { animation: none; }
+  .section-heading.revealed h2 span, .post h2.revealed {
+    display: inline-block;
+    animation: hero-name-in 610ms cubic-bezier(.18,.75,.24,1) both;
+  }
+  .section-heading.revealed h2 span + span { animation-delay: 85ms; }
+  .section-heading.revealed a { animation: enter-view 400ms ease-out 150ms backwards; }
+  .experience-row.revealed li { animation: chip-in 400ms ease-out 155ms backwards; }
+  .experience-row.revealed li:nth-child(2) { animation-delay: 200ms; }
+  .experience-row.revealed li:nth-child(3) { animation-delay: 245ms; }
+  .experience-row.revealed li:nth-child(n+4) { animation-delay: 290ms; }
+  .personal-card .project-mark, .blog-row svg { transition: transform 350ms cubic-bezier(.2,.8,.2,1.4); }
+  .personal-card:is(:hover,:focus-visible) .project-mark { transform: rotate(-9deg) scale(1.08); }
+  .blog-row:is(:hover,:focus-visible) svg { transform: translate(2px,-3px); }
+}
+@keyframes chip-in {
+  from { opacity: 0; transform: translateY(9px) scale(.94); }
+}
+
+.subscribe { margin: 32px auto 0; padding: clamp(18px, 3vw, 34px); background: var(--panel); border-radius: 14px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; }
+.post + .subscribe { max-width: 730px; }
+.subscribe h2 { font: 400 clamp(36px, 4vw, 52px)/1.1 "Instrument Serif", Georgia, serif; letter-spacing: -.025em; }
+.subscribe p { margin: 8px 0; max-width: 49ch; font-size: 15px; color: var(--muted); line-height: 1.5; }
+.subscribe > div:first-child { flex: 1 1 310px; }
+.subscribe .project-link { margin: 0; }
+.signup { flex: 1 1 385px; min-width: 0; max-width: 100%; }
+.signup small { display: block; margin-top: 8px; color: var(--muted); }
+.signup-row, .signup .formkit-fields { display: flex; flex-wrap: wrap; gap: 8px; }
+.signup .formkit-form { background: transparent !important; border: 0 !important; max-width: 100% !important; width: 100% !important; }
+.signup .formkit-field, .signup-row input { flex: 1 1 180px !important; margin: 0 !important; min-width: 0; }
+.signup input[type="email"] {
+  background: var(--bg) !important; color: var(--ink) !important;
+  font: inherit !important; font-size: 16px !important; border: 1px solid var(--rule) !important;
+  border-radius: 8px !important; padding: 12px 14px !important; min-height: 48px;
+}
+.signup .button, .signup .formkit-submit {
+  margin: 0 !important; background: var(--accent) !important; color: var(--bg) !important;
+  border-radius: 8px !important; min-height: 48px; justify-content: center;
+  font-size: 15px !important; font-weight: 700 !important; flex: 1 0 auto !important;
+}
+.signup :disabled { cursor: default; }
+.signup .formkit-form [data-style="clean"] { padding: 0 !important; }
+:root[data-theme="dark"] .signup .formkit-powered-by-convertkit { filter: invert(1); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .signup .formkit-powered-by-convertkit { filter: invert(1); }
+}
+.signup .formkit-form .formkit-powered-by-convertkit-container { padding-top: 16px; }

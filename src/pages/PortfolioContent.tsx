@@ -1,8 +1,10 @@
+import Subscribe from "./Subscribe";
 import { ArrowUpRight, BookOpen, Braces, ListChecks, Server, Activity } from "lucide-react";
 import { studies } from "../caseStudies";
 import { projects } from "../projectIndex";
 import avatar from "../assets/rahul-pixel-avatar.webp";
 import avatarSmall from "../assets/rahul-pixel-avatar-240.webp";
+import { BuildRibbon, ReadingProgress } from "./ScrollEffects";
 import ProjectChat from "./ProjectChat";
 
 const experience = [
@@ -44,7 +46,7 @@ export function Homepage({ toolsUrl }: { toolsUrl: string }) {
   const highlights = projects.filter((item) => ["job-pipeline", "stillnote", "inference"].includes(item.id));
   return <main id="main" className="shell">
     <section className="home-hero" aria-labelledby="home-title">
-      <h1 id="home-title" data-reveal><span>Rahul Pujari</span></h1>
+      <h1 id="home-title" data-reveal><span>Rahul</span> <span>Pujari</span></h1>
       <p className="hero-subtitle" data-reveal>I build and deploy AI systems for fun.</p>
       <div className="hero-body" data-reveal>
         <div className="hero-profile">
@@ -62,11 +64,12 @@ export function Homepage({ toolsUrl }: { toolsUrl: string }) {
       </div>
     </section>
     <section className="home-section" id="work" aria-labelledby="client-work">
-      <div className="section-heading" data-reveal><h2 id="client-work">Client work</h2><a className="project-link" href="/work/">View all work <ArrowUpRight size={14} aria-hidden="true" /></a></div>
+      <div className="section-heading" data-reveal><h2 id="client-work"><span>Client</span> <span>work</span></h2><a className="project-link" href="/work/">View all work <ArrowUpRight size={14} aria-hidden="true" /></a></div>
       <WorkRows compact />
     </section>
+    <BuildRibbon />
     <section className="home-section" aria-labelledby="personal-builds">
-      <div className="section-heading" data-reveal><h2 id="personal-builds">Personal builds</h2><a className="project-link" href="/projects/">View all projects <ArrowUpRight size={14} aria-hidden="true" /></a></div>
+      <div className="section-heading" data-reveal><h2 id="personal-builds"><span>Personal</span> <span>builds</span></h2><a className="project-link" href="/projects/">View all projects <ArrowUpRight size={14} aria-hidden="true" /></a></div>
       <div className="personal-cards">{highlights.map((project) =>
         <a key={project.id} className="personal-card" data-reveal href={`${toolsUrl}?project=${project.id}`}>
           <ProjectMark id={project.id} /><h3>{project.title}</h3><p>{project.description}</p><span>{project.status}</span>
@@ -74,8 +77,9 @@ export function Homepage({ toolsUrl }: { toolsUrl: string }) {
       )}</div>
     </section>
     <section className="home-section" aria-labelledby="blog-preview">
-      <div className="section-heading" data-reveal><h2 id="blog-preview">Blog</h2><a className="project-link" href="/blog/">View blog <ArrowUpRight size={14} aria-hidden="true" /></a></div>
+      <div className="section-heading" data-reveal><h2 id="blog-preview"><span>Blog</span></h2><a className="project-link" href="/blog/">View blog <ArrowUpRight size={14} aria-hidden="true" /></a></div>
       <BlogRow />
+      <Subscribe />
     </section>
   </main>;
 }
@@ -88,17 +92,19 @@ export function Blog({ article = false }: { article?: boolean }) {
   return <main id="main" className="shell text-page">
     {article ? (
       <article className="post">
+        <ReadingProgress />
         <a className="back-link" href="/blog/">← Blog</a>
         <time dateTime="2026-12-15">Dec 15, 2026</time>
         <h1 data-reveal>Building a job application pipeline around a review step</h1>
         <p>Preparing an application means repeatedly checking the posting, finding relevant evidence in a résumé, and keeping track of what has already been submitted. I put those steps into a repeatable workflow so each application has one packet I can review.</p>
-        <h2>Start with a verified role</h2>
+        <h2 data-reveal>Start with a verified role</h2>
         <p>The pipeline records the employer’s posting and checks whether the requisition is already in the tracker. From there it prepares a tailored résumé and draft answers using evidence from the master résumé.</p>
-        <h2>Make the review step explicit</h2>
+        <h2 data-reveal>Make the review step explicit</h2>
         <p>The draft packet surfaces unanswered questions. I review the source evidence and decide what to keep before interacting with the employer’s form. The tracker records a submission after I’ve confirmed it.</p>
-        <h2>What I want to evaluate</h2>
+        <h2 data-reveal>What I want to evaluate</h2>
         <p>I want to test whether the pipeline catches duplicate roles, flags claims without résumé evidence, and consistently stops for my review. Those checks will tell me where more automation would actually help.</p>
       </article>
     ) : <><h1 data-reveal>Blog</h1><p className="intro-copy">Notes on building AI systems and automating everyday work.</p><BlogRow /></>}
+    <Subscribe />
   </main>;
 }
