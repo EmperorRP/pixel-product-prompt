@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Rahul Pujari — Blog</title>
+    <link>https://rahulpujari.com/blog/</link>
+    <atom:link href="https://rahulpujari.com/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Notes on building AI systems and automating everyday work.</description>
+    <language>en</language>
+    <item>
+      <title>Building a job application pipeline around a review step</title>
+      <link>https://rahulpujari.com/blog/application-pipeline/</link>
+      <guid>https://rahulpujari.com/blog/application-pipeline/</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+      <description>How I check job postings, draft applications from verified experience, and keep the final submission in my hands.</description>
+    </item>
+  </channel>
+</rss>
